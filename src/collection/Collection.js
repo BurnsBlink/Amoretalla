@@ -1,16 +1,16 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link, useParams, useLocation } from 'react-router-dom';
 import { products } from '../product/Data';
+import { getImageUrl } from '../util/imageUtils';
 
 function Collection() {
   const { collection: urlCollection } = useParams();
   const location = useLocation();
   const [selectedCollection, setSelectedCollection] = useState('romance');
-  const [hoveredProductId, setHoveredProductId] = useState(null); // Track hovered product
+  const [hoveredProductId, setHoveredProductId] = useState(null);
 
-  const collections = useMemo(() => [
-    'romance',
-  ], []);
+  // Ready for future collections / brands
+  const collections = useMemo(() => ['romance'], []);
 
   useEffect(() => {
     if (urlCollection && collections.includes(urlCollection)) {
@@ -22,36 +22,51 @@ function Collection() {
     romance: 'Romance',
   };
 
-  const renderCollectionTitle = (collection) => collectionTitles[collection] || collection;
+  const renderCollectionTitle = (collection) =>
+    collectionTitles[collection] || collection;
 
+  // Filter by brand + collection so future labels are easy
   const filteredProducts = useMemo(
-    () => products.filter((product) => product.collection === selectedCollection),
+    () =>
+      products.filter(
+        (product) =>
+          product.brand === 'bridal' &&
+          product.collection === selectedCollection
+      ),
     [selectedCollection]
   );
 
-  const getImageUrl = (fileId, width = 600) => {
-    const googleUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w${width}`;
-    return `${process.env.REACT_APP_PROXY_URL}/api/proxy-image?url=${encodeURIComponent(googleUrl)}`;
-  };
   return (
     <div className="pageBody">
       <div className="container collection-container">
-        <nav className="collection-menu" role="navigation" aria-label="Collection menu">
+        <nav
+          className="collection-menu"
+          role="navigation"
+          aria-label="Collection menu"
+        >
           <h3 className="menu-title">Collections</h3>
           <ul className="menu-list">
             {collections.map((collection) => (
               <li
                 key={collection}
-                className={`menu-item ${selectedCollection === collection ? 'active' : ''}`}
+                className={`menu-item ${
+                  selectedCollection === collection ? 'active' : ''
+                }`}
                 onClick={() => setSelectedCollection(collection)}
                 role="button"
                 tabIndex={0}
-                aria-current={selectedCollection === collection ? 'page' : undefined}
-                onKeyDown={(e) => e.key === 'Enter' && setSelectedCollection(collection)}
+                aria-current={
+                  selectedCollection === collection ? 'page' : undefined
+                }
+                onKeyDown={(e) =>
+                  e.key === 'Enter' && setSelectedCollection(collection)
+                }
               >
                 <Link
                   to={`/collections/${collection}`}
-                  className={`custom-link ${selectedCollection === collection ? 'active' : ''}`}
+                  className={`custom-link ${
+                    selectedCollection === collection ? 'active' : ''
+                  }`}
                 >
                   {renderCollectionTitle(collection)}
                 </Link>
@@ -59,8 +74,11 @@ function Collection() {
             ))}
           </ul>
         </nav>
+
         <div className="collection-content">
-          <h3 className="mainTitleText">{renderCollectionTitle(selectedCollection)}</h3>
+          <h3 className="mainTitleText">
+            {renderCollectionTitle(selectedCollection)}
+          </h3>
           <div className="collection-grid">
             {filteredProducts.length ? (
               filteredProducts.map((product) => (
@@ -74,7 +92,8 @@ function Collection() {
                     src={getImageUrl(
                       hoveredProductId === product.id && product.images[1]
                         ? product.images[1]
-                        : product.mainImage
+                        : product.mainImage,
+                      600
                     )}
                     alt={`${product.name} dress`}
                     className="collection-image"

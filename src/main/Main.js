@@ -1,11 +1,7 @@
 import React from 'react';
 import { longForm } from '../util/utilities';
 import BeholdWidget from '@behold/react';
-
-const getImageSrcSet = (baseUrl) => ({
-  src: `${baseUrl}?tr=w-1200`,
-  srcSet: `${baseUrl}?tr=w-600 600w, ${baseUrl}?tr=w-800 800w, ${baseUrl}?tr=w-1200 1200w, ${baseUrl}?tr=w-1600 1600w`,
-});
+import { getImageSrcSet } from '../util/imageUtils';
 
 function Main() {
   const reserveImg = getImageSrcSet(
@@ -29,7 +25,9 @@ function Main() {
           <h1 className="col mainTitleText">DESIGNS FOR THE MODERN BRIDE</h1>
         </div>
         <div className="row">
-          <div className="col subtitleText">{longForm.mainPage.description}</div>
+          <div className="col subtitleText">
+            {longForm.mainPage.description}
+          </div>
         </div>
       </div>
 
@@ -45,11 +43,13 @@ function Main() {
           <h4 className="col mainTitleText">TESTIMONIALS</h4>
         </div>
         <div className="row">
-          <div className="col subtitleText">{longForm.wedCompanyWeddingWear.quote}</div>
+          <div className="col subtitleText">
+            {longForm.wedCompanyWeddingWear.quote}
+          </div>
         </div>
         <div className="row">
           <div className="col mainFooterText">
-            -{longForm.wedCompanyWeddingWear.author}
+            —{longForm.wedCompanyWeddingWear.author}
           </div>
         </div>
       </div>

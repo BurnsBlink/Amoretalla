@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { products } from './Data';
+import { getImageUrl } from '../util/imageUtils';
 
 function Product() {
   const { name } = useParams();
@@ -12,7 +13,7 @@ function Product() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [])
+  }, []);
 
   useEffect(() => {
     if (product) {
@@ -23,11 +24,6 @@ function Product() {
   if (!product) {
     return <div className="pageBody">Product not found</div>;
   }
-
-  const getImageUrl = (fileId, width) => {
-    const googleUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w${width}`;
-    return `${process.env.REACT_APP_PROXY_URL}/api/proxy-image?url=${encodeURIComponent(googleUrl)}`;
-  };
 
   return (
     <div className="pageBody">
@@ -51,7 +47,9 @@ function Product() {
               {product.description}
             </p>
             {product.descriptionOptional && (
-              <p className="productSubtitleText">{product.descriptionOptional}</p>
+              <p className="productSubtitleText">
+                {product.descriptionOptional}
+              </p>
             )}
             <div className="product-thumbnails-grid">
               {product.images.map((image, index) => (
@@ -69,7 +67,9 @@ function Product() {
                     role="button"
                     aria-label={`Select ${product.name} view ${index + 1}`}
                     tabIndex={0}
-                    onKeyDown={(e) => e.key === 'Enter' && setMainImage(image)}
+                    onKeyDown={(e) =>
+                      e.key === 'Enter' && setMainImage(image)
+                    }
                   />
                 </div>
               ))}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, Route, Routes, Navigate } from 'react-router-dom'; // Added Navigate for redirection
+import { NavLink, Route, Routes, Navigate } from 'react-router-dom';
 import Hamburger from 'hamburger-react';
 import About from './about/About';
 import ContactForm from './contact/ContactForm';
@@ -21,24 +21,51 @@ function App() {
       <nav className="navBar">
         <ul className={`menuNav ${navbarOpen ? 'showMenu' : ''}`}>
           <div className="mobileSubLinks">
-            <NavLink className="mobileSubLink" onClick={closeMenu} to="/" aria-label="Home">
+            <NavLink
+              className="mobileSubLink"
+              onClick={closeMenu}
+              to="/"
+              aria-label="Home"
+            >
               Home
             </NavLink>
-            <NavLink className="mobileSubLink" onClick={closeMenu} to="/collections" aria-label="Collections">
+            <NavLink
+              className="mobileSubLink"
+              onClick={closeMenu}
+              to="/collections"
+              aria-label="Collections"
+            >
               Collections
             </NavLink>
-            <NavLink className="mobileSubLink" onClick={closeMenu} to="/events" aria-label="Events">
+            <NavLink
+              className="mobileSubLink"
+              onClick={closeMenu}
+              to="/events"
+              aria-label="Events"
+            >
               Events
             </NavLink>
-            <NavLink className="mobileSubLink" onClick={closeMenu} to="/about" aria-label="About Us">
+            <NavLink
+              className="mobileSubLink"
+              onClick={closeMenu}
+              to="/about"
+              aria-label="About Us"
+            >
               About Us
             </NavLink>
-            <NavLink className="mobileSubLink" onClick={closeMenu} to="/contact" aria-label="Contact Us">
+            <NavLink
+              className="mobileSubLink"
+              onClick={closeMenu}
+              to="/contact"
+              aria-label="Contact Us"
+            >
               Contact Us
             </NavLink>
+            {/* Future brand switcher can live here later */}
           </div>
         </ul>
       </nav>
+
       <div className="globalHeader">
         <button
           className={`hamburgerMenu ${navbarOpen ? 'hamburgerMenuOpen' : ''}`}
@@ -51,9 +78,10 @@ function App() {
             toggle={setNavbarOpen}
             size={28}
             distance="lg"
-            color={navbarOpen ? "#ffffff" : "#333"}
+            color={navbarOpen ? '#ffffff' : '#333'}
           />
         </button>
+
         <NavLink to="/" className="logoLink" onClick={closeMenu}>
           <div className="logoStack">
             <img
@@ -68,17 +96,25 @@ function App() {
             />
           </div>
         </NavLink>
+
         <div className="headerSpacer"></div>
       </div>
+
       <Routes>
+        {/* Current Bridal experience */}
         <Route path="/" element={<Main />} />
-        <Route path="/collections" element={<Navigate to="/collections/romance" />} /> {/* Default to first collection */}
-        <Route path="/collections/:collection" element={<Collection />} /> {/* Dynamic route */}
+        <Route path="/collections" element={<Navigate to="/collections/romance" replace />} />
+        <Route path="/collections/:collection" element={<Collection />} />
+        <Route path="/product/:name" element={<Product />} />
         <Route path="/events" element={<Events />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<ContactForm />} />
-        <Route path="/product/:name" element={<Product />} />
+
+        {/* Future brand entry points – placeholders for now */}
+        {/* <Route path="/couture/*" element={<CoutureApp />} /> */}
+        {/* <Route path="/soiree/*" element={<SoireeApp />} /> */}
       </Routes>
+
       <Footer />
     </div>
   );

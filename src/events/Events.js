@@ -1,12 +1,5 @@
-// src/components/Events.js
 import React from 'react';
-
-const getEventImageUrl = (baseUrl, width = 800) => {
-  const fileIdMatch = baseUrl.match(/id=([^&]+)/) || baseUrl.match(/\/d\/([^/]+)/);
-  const fileId = fileIdMatch ? fileIdMatch[1] : baseUrl.split('/')[5]?.split('&')[0];
-  const googleUrl = `https://drive.google.com/thumbnail?id=${fileId}&sz=w${width}`;
-  return `${process.env.REACT_APP_PROXY_URL}/api/proxy-image?url=${encodeURIComponent(googleUrl)}`;
-};
+import { getImageUrl } from '../util/imageUtils';
 
 const EventItem = ({ event }) => (
   <a
@@ -19,7 +12,7 @@ const EventItem = ({ event }) => (
     <div className="event-item">
       <div className="event-image-col">
         <img
-          src={getEventImageUrl(event.image)}
+          src={getImageUrl(event.imageId, 800)}
           alt={`${event.title} event`}
           className="event-image"
           loading="lazy"
@@ -37,6 +30,7 @@ const EventItem = ({ event }) => (
 );
 
 const Events = () => {
+  // Store clean Google Drive file IDs only
   const events = [
     {
       title: 'The National Bridal Market Chicago',
@@ -45,7 +39,7 @@ const Events = () => {
       city: 'Chicago, IL 60654',
       booth: '7th Floor - Booth 1094',
       link: 'https://www.nationalbridalmarket.com/',
-      image: 'https://drive.google.com/thumbnail?id=13Mbt9ZkMlxkqKlqf9AyRXiIzVOYHEBMu',
+      imageId: '13Mbt9ZkMlxkqKlqf9AyRXiIzVOYHEBMu',
     },
     {
       title: 'Melange de Blanc',
@@ -54,7 +48,7 @@ const Events = () => {
       city: 'New York, NY 10001',
       booth: '3rd Floor',
       link: 'https://www.melangedeblanc.com/',
-      image: 'https://drive.google.com/thumbnail?id=1HXlxR6p9DTqw70aLaWKrp4a1sb8eHJtE',
+      imageId: '1HXlxR6p9DTqw70aLaWKrp4a1sb8eHJtE',
     },
   ];
 
