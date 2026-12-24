@@ -11,28 +11,34 @@ const ContactForm = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
+    const form = e.target;
     const formattedPhone = phone ? formatPhoneNumber(phone) : '';
-    const phoneInput = e.target.querySelector('input[name="phoneNumber"]');
-    if (phoneInput) {
-      phoneInput.value = formattedPhone;
-    }
+
+    // Build payload explicitly (more reliable than sendForm + hidden input)
+    const templateParams = {
+      fullName: form.fullName.value,
+      companyName: form.companyName.value || '',
+      phoneNumber: formattedPhone,
+      email: form.email.value,
+      contactMessage: form.contactMessage.value,
+    };
 
     emailjs
-      .sendForm(
+      .send(
         'default_service',
         process.env.REACT_APP_EMAIL_ENV,
-        e.target,
+        templateParams,
         process.env.REACT_APP_EMAIL_TOKEN
       )
       .then(
         () => {
           alert('Message was sent!');
-          e.target.reset();
+          form.reset();
           setPhone(undefined);
           setIsSubmitting(false);
         },
         (error) => {
-          console.log(error.text);
+          console.error(error);
           alert("We're sorry, there was an error, please try again.");
           setIsSubmitting(false);
         }
@@ -45,28 +51,18 @@ const ContactForm = () => {
         <h2 className="sectionTitle">Contact Us</h2>
 
         <div className="contactLayout">
-          {/* Form */}
           <div className="contactFormWrapper">
             <form onSubmit={sendEmail} className="contactForm">
               <div className="formGroup">
                 <label htmlFor="fullName">Name</label>
-                <input
-                  type="text"
-                  name="fullName"
-                  id="fullName"
-                  required
-                />
+                <input type="text" name="fullName" id="fullName" required />
               </div>
 
               <div className="formGroup">
                 <label htmlFor="companyName">
                   Company <span className="optional">(Optional)</span>
                 </label>
-                <input
-                  type="text"
-                  name="companyName"
-                  id="companyName"
-                />
+                <input type="text" name="companyName" id="companyName" />
               </div>
 
               <div className="formGroup">
@@ -79,17 +75,11 @@ const ContactForm = () => {
                   onChange={setPhone}
                   className="phoneInput"
                 />
-                <input type="hidden" name="phoneNumber" value="" />
               </div>
 
               <div className="formGroup">
                 <label htmlFor="email">Email address</label>
-                <input
-                  type="email"
-                  name="email"
-                  id="email"
-                  required
-                />
+                <input type="email" name="email" id="email" required />
               </div>
 
               <div className="formGroup">
@@ -112,7 +102,6 @@ const ContactForm = () => {
             </form>
           </div>
 
-          {/* Contact Info */}
           <div className="contactInfoCard">
             <div className="contactInfoItem">
               <span className="contactLabel">Email</span>

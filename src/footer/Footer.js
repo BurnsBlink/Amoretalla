@@ -13,8 +13,8 @@ function Footer() {
         <img
           src="https://ik.imagekit.io/r596hampx/tr:w-100/fb_OiuqGW6o8.png"
           alt="Facebook icon"
-          height="20px"
-          width="20px"
+          height="20"
+          width="20"
         />
       </a>
       <a
@@ -27,8 +27,8 @@ function Footer() {
         <img
           src="https://ik.imagekit.io/r596hampx/tr:w-100/insta_upynJ6i0W.png"
           alt="Instagram icon"
-          height="20px"
-          width="20px"
+          height="20"
+          width="20"
         />
       </a>
       <a
@@ -41,8 +41,8 @@ function Footer() {
         <img
           src="https://ik.imagekit.io/r596hampx/tr:w-100/twitter_i2c0N4DFq.png"
           alt="Twitter icon"
-          height="20px"
-          width="20px"
+          height="20"
+          width="20"
         />
       </a>
       <div className="subt">Amorétalla LLC</div>

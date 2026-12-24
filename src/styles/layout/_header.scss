@@ -21,6 +21,16 @@
   padding: 8px;
   flex: 0 0 auto;
   z-index: 110;
+  // Default (closed) position
+  position: relative;
+}
+
+// When menu is open, pin the close button so it stays visible while scrolling
+.hamburgerMenu.hamburgerMenuOpen {
+  position: fixed;
+  top: 32px;
+  left: 30px;
+  z-index: 120; // above the menu
 }
 
 .logoLink {
